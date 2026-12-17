@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Shiksha Academy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <style>
+        .contact-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-info, .contact-form {
+            padding: 30px;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        .contact-info h2, .contact-form h2 {
+            color: #174c43;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin: 20px 0;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: #174c43;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #236b5d;
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            color: #174c43;
+        }
+
+        @media(max-width: 700px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Shiksha <span>Academy</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="faculty.html">Faculty</a>
+        <a href="results.html">Results</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="test.html">Online Test</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <h1>Contact Us</h1>
+    <p>We are here to help you begin your learning journey.</p>
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+
+        <p>📍 <strong>Address</strong><br>
+        Shiksha Academy, Main Market, New Delhi, India</p>
+
+        <p>📞 <strong>Phone</strong><br>
+        +91 98765 43210 (Demo)</p>
+
+        <p>✉️ <strong>Email</strong><br>
+        info@example.com (Demo)</p>
+
+        <p>🕒 <strong>Working Hours</strong><br>
+        Monday – Saturday<br>
+        9:00 AM – 6:00 PM</p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send an Enquiry</h2>
+
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name"
+                required maxlength="80">
+
+            <input type="email" placeholder="Your Email"
+                required maxlength="120">
+
+            <input type="tel" placeholder="Phone Number"
+                required maxlength="15">
+
+            <textarea placeholder="Your Message"
+                required maxlength="1000"></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+        </form>
+
+        <p id="formMessage" role="status"></p>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 Shiksha Academy. All Rights Reserved.</p>
+</footer>
+
+<script>
+    document.getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("formMessage").textContent =
+                "Thank you! This is a demo form. Enquiry submission is not connected yet.";
+
+            this.reset();
+        });
+</script>
+
+<script src="chatbot.js"></script>
+
+</body>
+</html>

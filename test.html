@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+   
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Tests | EduPoint</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="chatbot.css"> 
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background: #fbfaf7;
+    color: #243047;
+    line-height: 1.6;
+}
+
+.test-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.test-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.test-heading h1 {
+    font-size: 30px;
+    color: #183b63;
+    margin-bottom: 12px;
+}
+
+.test-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.test-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.info-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e7edf4;
+}
+
+.info-card h2 {
+    color: #2463a6;
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: #718096;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #183b63;
+}
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.test-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e5ebf2;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.test-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(30,60,90,0.08);
+}
+
+.test-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.test-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #183b63;
+}
+
+.test-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.test-details {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #edf0f4;
+    padding-top: 14px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    color: #596a7e;
+}
+
+.start-btn, .submit-btn {
+    display: inline-block;
+    width: 100%;
+    background: #2463a6;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.start-btn:hover, .submit-btn:hover {
+    background: #183b63;
+}
+
+#quiz-area {
+    display: none;
+    margin-top: 35px;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e5ebf2;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #2463a6;
+    font-weight: bold;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question h3 {
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    border: 1px solid #e4eaf1;
+    border-radius: 7px;
+    margin: 9px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f1f6fc;
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    padding: 25px;
+    background: #eef6ff;
+    border-radius: 10px;
+}
+
+@media(max-width: 750px) {
+    .test-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .test-grid, .test-info {
+        grid-template-columns: 1fr;
+    }
+
+    .test-container {
+        padding: 30px 16px;
+    }
+}
+
+/* Test Page Typography */
+
+.test-heading h1 {
+    font-size: 28px;
+}
+
+.test-heading p {
+    font-size: 13px;
+}
+
+.info-card h2 {
+    font-size: 24px;
+}
+
+.info-card p {
+    font-size: 12px;
+}
+
+.section-title {
+    font-size: 22px;
+}
+
+.test-card h3 {
+    font-size: 16px;
+}
+
+.test-card p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.test-details {
+    font-size: 11px;
+}
+
+.start-btn,
+.submit-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+}
+
+.question h3 {
+    font-size: 14px;
+}
+
+.option {
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<header class="navbar">
+    <div class="logo">
+        Shiksha <span>Academy</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="faculty.html">Faculty</a>
+        <a href="results.html">Results</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="test.html" class="active">Online Test</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+
+
+<div class="test-container">
+
+    <div class="test-heading">
+        <h1>Online Practice Tests</h1>
+        <p>Test your knowledge, improve your skills and track your progress.</p>
+    </div>
+
+    <div class="test-info">
+        <div class="info-card">
+            <h2>06</h2>
+            <p>Available Tests</p>
+        </div>
+
+        <div class="info-card">
+            <h2>20</h2>
+            <p>Questions Per Test</p>
+        </div>
+
+        <div class="info-card">
+            <h2>30 Min</h2>
+            <p>Test Duration</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Choose Your Test</h2>
+
+    <div class="test-grid">
+
+        <div class="test-card">
+            <div class="test-icon">💻</div>
+            <h3>C Programming</h3>
+            <p>Test your knowledge of C programming fundamentals and concepts.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('c')">Start Test</button>
+        </div>
+
+        <div class="test-card">
+            <div class="test-icon">⚙️</div>
+            <h3>C++ Programming</h3>
+            <p>Practice OOP concepts, functions, classes and programming logic.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('cpp')">Start Test</button>
+        </div>
+
+        <div class="test-card">
+            <div class="test-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Evaluate your understanding of HTML elements and web structure.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('html')">Start Test</button>
+        </div>
+
+        <div class="test-card">
+            <div class="test-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Check your knowledge of styling, layouts and responsive design.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('css')">Start Test</button>
+        </div>
+
+        <div class="test-card">
+            <div class="test-icon">☕</div>
+            <h3>Java</h3>
+            <p>Practice Java basics, object-oriented programming and syntax.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('java')">Start Test</button>
+        </div>
+
+        <div class="test-card">
+            <div class="test-icon">🧠</div>
+            <h3>Computer Fundamentals</h3>
+            <p>Explore basic computer knowledge and important technical concepts.</p>
+            <div class="test-details">
+                <span>10 Questions</span>
+                <span>15 Minutes</span>
+            </div>
+            <button class="start-btn" onclick="startTest('computer')">Start Test</button>
+        </div>
+
+    </div>
+
+    <div id="quiz-area">
+        <div class="quiz-top">
+            <span id="quiz-title">Test</span>
+            <span>Time: <span id="timer">15:00</span></span>
+        </div>
+
+        <div id="questions"></div>
+
+        <button class="submit-btn" onclick="submitTest()">Submit Test</button>
+    </div>
+
+    <div id="result">
+        <h2>Test Completed!</h2>
+        <p id="score"></p>
+        <button class="start-btn" onclick="location.reload()" style="margin-top:20px;">
+            Back to Tests
+        </button>
+    </div>
+
+
+
+
+</div>
+
+<script>
+const questionBank = {
+c: [
+["Which symbol ends a C statement?", [";", ":", ".", ","], 0],
+["Which function is the entry point of C?", ["start()", "main()", "run()", "begin()"], 1],
+["Which header file is used for printf()?", ["math.h", "string.h", "stdio.h", "stdlib.h"], 2],
+["Which data type stores integers?", ["int", "float", "char", "double"], 0],
+["Which loop executes at least once?", ["for", "while", "do-while", "none"], 2],
+["Which operator checks equality?", ["=", "==", "!=", ">"], 1],
+["Array indexing starts from?", ["1", "0", "-1", "2"], 1],
+["Which keyword declares a constant?", ["fixed", "const", "static", "final"], 1],
+["Which function reads formatted input?", ["printf()", "scanf()", "puts()", "getchar()"], 1],
+["Which operator gives remainder?", ["/", "*", "%", "+"], 2]
+],
+cpp: [
+["Which is used to define a class?", ["object", "class", "structs", "define"], 1],
+["C++ supports which programming approach?", ["Only procedural", "Only functional", "OOP", "None"], 2],
+["Which operator is used for scope resolution?", [".", "::", "->", ":"], 1],
+["Which function is called automatically when an object is created?", ["Destructor", "Main", "Constructor", "Friend"], 2],
+["Which keyword creates an object dynamically?", ["new", "create", "malloc", "object"], 0],
+["Which concept means many forms?", ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"], 1],
+["Which symbol is used for single-line comments?", ["/*", "//", "#", "<!--"], 1],
+["Which keyword represents no return value?", ["null", "void", "empty", "int"], 1],
+["Which operator accesses members through an object?", ["->", ".", "::", "&"], 1],
+["Which stream is used for output?", ["cin", "cout", "input", "print"], 1]
+],
+html: [
+["HTML stands for?", ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "None"], 0],
+["Which tag creates a paragraph?", ["<h1>", "<p>", "<div>", "<br>"], 1],
+["Which tag creates a hyperlink?", ["<a>", "<link>", "<href>", "<url>"], 0],
+["Which tag inserts an image?", ["<image>", "<img>", "<pic>", "<src>"], 1],
+["Which tag creates a line break?", ["<hr>", "<break>", "<br>", "<lb>"], 2],
+["Which tag defines the largest heading?", ["<h6>", "<head>", "<h1>", "<title>"], 2],
+["Which attribute specifies an image path?", ["href", "src", "alt", "link"], 1],
+["Which tag creates an unordered list?", ["<ol>", "<ul>", "<li>", "<list>"], 1],
+["Which tag contains visible page content?", ["<body>", "<head>", "<meta>", "<title>"], 0],
+["Which attribute provides alternate image text?", ["src", "href", "alt", "name"], 2]
+],
+css: [
+["CSS stands for?", ["Computer Style Sheet", "Cascading Style Sheets", "Creative Style System", "None"], 1],
+["Which property changes text color?", ["font", "color", "background", "text"], 1],
+["Which property changes background color?", ["bgcolor", "background-color", "color", "fill"], 1],
+["Which symbol selects a class?", ["#", ".", "*", "&"], 1],
+["Which symbol selects an ID?", [".", "#", "*", "$"], 1],
+["Which property controls text size?", ["font-size", "text-size", "size", "font"], 0],
+["Which property adds space inside an element?", ["margin", "padding", "border", "gap"], 1],
+["Which property makes a flex container?", ["display: block", "display: flex", "position: flex", "flex: display"], 1],
+["Which property rounds corners?", ["border-radius", "corner", "round", "radius"], 0],
+["Which symbol starts a CSS comment?", ["//", "<!--", "/*", "#"], 2]
+],
+java: [
+["Java is a?", ["Markup language", "Programming language", "Database", "Browser"], 1],
+["Which keyword defines a class?", ["class", "define", "object", "new"], 0],
+["Which method is the entry point?", ["start()", "main()", "run()", "init()"], 1],
+["Which keyword creates an object?", ["class", "new", "this", "void"], 1],
+["Which data type stores whole numbers?", ["float", "int", "char", "boolean"], 1],
+["Java source files use which extension?", [".cpp", ".html", ".java", ".css"], 2],
+["Which keyword is used for inheritance?", ["implements", "extends", "inherits", "superclass"], 1],
+["Which keyword prevents inheritance?", ["static", "final", "private", "const"], 1],
+["Which is not a primitive data type?", ["int", "boolean", "String", "char"], 2],
+["Java code runs on?", ["JVM", "HTML", "CSS", "BIOS"], 0]
+],
+computer: [
+["CPU stands for?", ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "None"], 0],
+["Which is called the brain of the computer?", ["Monitor", "Keyboard", "CPU", "Mouse"], 2],
+["Which device is used for input?", ["Monitor", "Keyboard", "Printer", "Speaker"], 1],
+["Which is volatile memory?", ["ROM", "Hard disk", "RAM", "DVD"], 2],
+["Which is an operating system?", ["Windows", "HTML", "Python", "Google"], 0],
+["Which device displays output?", ["Mouse", "Monitor", "Scanner", "Keyboard"], 1],
+["1 KB is traditionally equal to?", ["100 bytes", "1024 bytes", "1000 bits", "512 bytes"], 1],
+["Which is used to store files permanently?", ["RAM", "Cache", "Hard disk", "Register"], 2],
+["Which is an example of a web browser?", ["Chrome", "Excel", "Windows", "Linux"], 0],
+["Binary number system uses?", ["0 and 1", "1 and 2", "0 to 9", "A to F"], 0]
+]
+};
+
+let currentQuestions = [];
+let timeLeft = 900;
+let timerInterval;
+
+function startTest(type) {
+    currentQuestions = questionBank[type];
+    document.getElementById("quiz-area").style.display = "block";
+    document.getElementById("result").style.display = "none";
+    document.querySelector(".test-grid").style.display = "none";
+    document.querySelector(".test-info").style.display = "none";
+    document.querySelector(".section-title").style.display = "none";
+
+    document.getElementById("quiz-title").textContent =
+        document.querySelectorAll(".test-card h3")[Object.keys(questionBank).indexOf(type)].textContent;
+
+    let html = "";
+
+    currentQuestions.forEach((q, i) => {
+        html += `<div class="question">
+        <h3>${i+1}. ${q[0]}</h3>`;
+
+        q[1].forEach((option, j) => {
+            html += `<label class="option">
+            <input type="radio" name="q${i}" value="${j}">
+            ${option}
+            </label>`;
+        });
+
+        html += "</div>";
+    });
+
+    document.getElementById("questions").innerHTML = html;
+    document.getElementById("quiz-area").scrollIntoView({behavior:"smooth"});
+
+    timeLeft = 900;
+    clearInterval(timerInterval);
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if(timeLeft <= 0) {
+            submitTest();
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+    document.getElementById("timer").textContent =
+        `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+function submitTest() {
+    if(document.getElementById("result").style.display === "block") return;
+
+    clearInterval(timerInterval);
+
+    let score = 0;
+
+    currentQuestions.forEach((q, i) => {
+        let selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(selected && Number(selected.value) === q[2]) {
+            score++;
+        }
+    });
+
+    document.getElementById("quiz-area").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        `You scored ${score} out of ${currentQuestions.length}. Your percentage is ${score * 10}%.`;
+}
+</script>
+<script src="chatbot.js"></script>
+
+<div style="text-align:center; margin:30px 0;">
+    <a href="index.html" style="
+        display:inline-block;
+        padding:13px 30px;
+        background:linear-gradient(135deg, #6c63ff, #9b59b6);
+        color:white;
+        text-decoration:none;
+        font-size:16px;
+        font-weight:bold;
+        border-radius:30px;
+        box-shadow:0 5px 15px rgba(108,99,255,0.3);
+        transition:0.3s;">
+        ← Back to Home
+    </a>
+</div>
+
+</body>
+</html>
